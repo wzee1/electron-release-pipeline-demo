@@ -1,0 +1,30 @@
+appId: com.wzee1.release-pipeline-demo
+artifactName: ${name}-${version}-${os}-${arch}.${ext}
+
+directories:
+  output: release
+
+files:
+  - dist/**
+  - static/**
+
+# CHANGE owner AND repo WHEN REUSING THIS PROJECT
+publish:
+  provider: github
+  owner: wzee1
+  repo: electron-release-pipeline-demo
+  releaseType: draft # release.yml publishes it once both installers are uploaded
+
+win:
+  target:
+    - target: nsis
+      arch: x64
+
+mac:
+  category: public.app-category.developer-tools
+  target:
+    - target: dmg
+      arch: universal
+  # Ad-hoc signing: enough to run on Apple silicon without a certificate
+  identity: "-"
+  hardenedRuntime: false
