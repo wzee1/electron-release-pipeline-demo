@@ -22,12 +22,15 @@ jobs:
       - name: Check that the tag matches package.json
         shell: bash
         run: test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
+      - name: Create the draft release # electron-builder uploads in parallel and could create two
+        shell: bash
+        run: gh release view "$GITHUB_REF_NAME" || gh release create "$GITHUB_REF_NAME" --draft --verify-tag --title "$GITHUB_REF_NAME" --notes ""
       - run: npm ci
       - run: npm run build
       - run: npx electron-builder --win --publish always
 
   macos:
-    needs: windows # in parallel, each job could create its own draft release
+    needs: windows # this job publishes the release, so it has to run last
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v7
