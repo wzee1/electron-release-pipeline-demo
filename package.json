@@ -1,7 +1,7 @@
 {
   "name": "release-pipeline-demo",
   "productName": "release-pipeline-demo",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Demo of a two-platform Electron release pipeline",
   "author": "wzee1",
