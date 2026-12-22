@@ -8,11 +8,14 @@
       :root { color-scheme: light dark; }
       body { font: 15px/1.5 system-ui, sans-serif; margin: 32px; }
       h1 { font-size: 20px; margin: 0; }
+      button { font: inherit; margin-top: 16px; padding: 6px 14px; }
     </style>
   </head>
   <body>
     <h1>release-pipeline-demo</h1>
     <div>Version <span id="version"></span></div>
+    <button type="button">Check for updates</button>
+    <p id="status" role="status"></p>
     <script src="../dist/renderer.js"></script>
   </body>
 </html>
