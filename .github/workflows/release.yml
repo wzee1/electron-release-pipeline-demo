@@ -41,5 +41,7 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npx electron-builder --mac --publish always
+      - name: Check that both installers and both update files are there
+        run: test "$(gh release view "$GITHUB_REF_NAME" --json assets --jq '[.assets[].name | select(test("[.](exe|dmg)$|^latest(-mac)?[.]yml$"))] | length')" = 4
       - name: Publish the release
         run: gh release edit "$GITHUB_REF_NAME" --draft=false --latest
