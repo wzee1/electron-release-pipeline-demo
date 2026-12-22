@@ -33,7 +33,7 @@ npm run dist   # builds an installer for your system into release/
 
 ## What is missing for production
 
-The installers aren't signed, so Windows and macOS both warn people before opening them.
+The installers aren't signed, so Windows and macOS both warn people before opening them. On Windows 11 PCs with Smart App Control turned on, unsigned apps are blocked completely.
 
 **Windows code signing** needs a verified identity and one of these:
 
