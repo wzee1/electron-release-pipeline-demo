@@ -37,8 +37,11 @@ The installers aren't signed, so Windows and macOS both warn people before openi
 
 **Windows code signing** needs a verified identity and one of these:
 
-- Azure Artifact Signing, about $10 a month. It isn't available in every country.
-- A certificate from a certificate authority, about $220 to $540 a year. The key has to live on a hardware token or in a cloud HSM, and only the cloud option works with GitHub's runners.
+- **Amazon:** AWS KMS stores your signing key for about $1 a month. You also buy a certificate, and not every seller accepts keys kept there.
+- **Azure:** Artifact Signing is about $10 a month, certificate included. It isn't available in every country.
+- **Google:** Cloud KMS stores your signing key in an HSM for about $1 to $3 a month. You also buy a certificate.
+
+The certificate for Amazon or Google comes from a certificate authority and costs about $220 to $540 a year.
 
 New apps can still get a SmartScreen warning until enough people have installed them.
 
